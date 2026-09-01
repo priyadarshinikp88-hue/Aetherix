@@ -99,7 +99,7 @@ console.log("TOKEN FROM BACKEND:", data.token);
           JSON.stringify(data.user)
         );
 
-        navigate("/dashboard");
+        navigate("/home");
 
       } else {
 
