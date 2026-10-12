@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import ExploreServices from "./pages/ExploreServices";
@@ -18,25 +19,21 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* First visit opens the login page */}
+        <Route path="/" element={<Login />} />
 
+        {/* Home page after successful login */}
+        <Route path="/home" element={<Home />} />
+
+        {/* Keep existing routes */}
         <Route
           path="/weather-search"
           element={<WeatherSearch />}
         />
 
         <Route
-          path="/"
-          element={<Home />}
-        />
-
-        <Route
-          path="/home"
-          element={<Navigate to="/" replace />}
-        />
-
-        <Route
           path="/login"
-          element={<Login />}
+          element={<Navigate to="/" replace />}
         />
 
         <Route
@@ -44,13 +41,11 @@ function App() {
           element={<Register />}
         />
 
-        {/* Forgot + Reset Password use the same component */}
         <Route
           path="/forgotpassword"
           element={<ForgotPassword />}
         />
 
-        {/* Link received through password-reset email */}
         <Route
           path="/reset-password/:token"
           element={<ForgotPassword />}
@@ -96,6 +91,11 @@ function App() {
           element={<WeatherMap />}
         />
 
+        {/* Unknown URLs return to login */}
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );
