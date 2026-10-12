@@ -1,337 +1,328 @@
-import logo from "./assets/logo.png";
-import { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./login.css";
 
-import { signInWithPopup } from "firebase/auth";
-import { auth, provider } from "./firebase";
+const API_URL = "https://aetherix-backend-eoj8.onrender.com";
 
-import {
-  FiMail,
-  FiLock,
-  FiEye,
-  FiEyeOff,
-} from "react-icons/fi";
-
-function Login() {
-
+export default function Login() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [showPassword, setShowPassword] =
-    useState(false);
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
-  const [loading, setLoading] =
-    useState(false);
-
-  // Animated Words
-
-  const words = [
-    "Explore",
-    "Innovate",
-    "Evolve",
-  ];
-
-  const [currentWord, setCurrentWord] =
-    useState(0);
-
-  useEffect(() => {
-
-    const timer = setInterval(() => {
-
-      setCurrentWord(
-        (prev) =>
-          (prev + 1) % words.length
-      );
-
-    }, 2500);
-
-    return () =>
-      clearInterval(timer);
-
-  }, []);
-
-  const handleLogin = async () => {
-
-    if (!email.trim() || !password.trim()) {
-
-      alert(
-        "Please enter Email and Password"
-      );
-
+    if (!email.trim() || !password) {
+      alert("Please enter email and password");
       return;
-
     }
 
     try {
+      setLoading(true);
 
-      const response = await fetch(
-        "https://aetherix-backend-eoj8.onrender.com/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type":
-              "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        }
-      );
-     const data = await response.json();
+      const response = await fetch(`${API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
 
-console.log("LOGIN STATUS:", response.status);
-console.log("LOGIN RESPONSE:", data);
-console.log("TOKEN FROM BACKEND:", data.token);
+      const data = await response.json();
 
-      if (response.ok) {
-
-        localStorage.setItem(
-          "token",
-          data.token
-        );
-
-        localStorage.setItem(
-          "user",
-          JSON.stringify(data.user)
-        );
-
-        navigate("/home");
-
-      } else {
-
-        alert(data.message);
-
+      if (!response.ok) {
+        alert(data.message || "Invalid email or password");
+        return;
       }
 
-    } catch (err) {
+      localStorage.setItem("token", data.token);
 
-      console.log(err);
+      if (data.user) {
+        localStorage.setItem("user", JSON.stringify(data.user));
+      }
 
+      navigate("/home");
+    } catch (error) {
+      console.error("Login error:", error);
       alert("Server Error");
-
+    } finally {
+      setLoading(false);
     }
-
   };
 
-  const handleGoogleLogin =
-    async () => {
+  const handleGoogleLogin = () => {
+    window.location.href = `${API_URL}/api/auth/google`;
+  };
 
-      try {
+  return (
+    <div className="premium-login">
 
-        setLoading(true);
+      {/* BACKGROUND */}
+      <div className="ambient ambient-one"></div>
+      <div className="ambient ambient-two"></div>
 
-        const result =
-          await signInWithPopup(
-            auth,
-            provider
-          );
+      <div className="orbit orbit-one"></div>
+      <div className="orbit orbit-two"></div>
 
-        localStorage.setItem(
-          "user",
-          JSON.stringify(result.user)
-        );
-
-        navigate("/dashboard");
-
-      } catch (error) {
-
-        console.log(error);
-
-        alert(error.message);
-
-      } finally {
-
-        setLoading(false);
-
-      }
-
-    };
-      return (
-
-    <div className="login-container">
-
-      {/* LEFT PANEL */}
-
-      <div className="left-panel">
-
-        <div className="background-glow"></div>
-
-        <div className="logo-box">
-
-          <img
-            src={logo}
-            alt="Aetherix Logo"
-            className="logo-image"
-          />
-
-        </div>
-
-        <h1 className="brand-title">
-          AETHERIX
-        </h1>
-
-        <h2 className="brand-tagline">
-          One Platform
-          <br />
-          Endless Possibilities
-        </h2>
-
-        <div className="word-slider">
-           
-           <h2 className="animated-word">
-  ✨ {words[currentWord]}
-</h2>
-
-        </div>
-
-        <div className="divider"></div>
-    <p className="brand-message">
-
-Building Intelligent Platforms
-<br />
-for Tomorrow
-
-</p>
-          <div className="trust-badges">
-
-  <span>🛡 Secure</span>
-
-  <span>⚡ Intelligent</span>
-
-  <span>☁ Reliable</span>
-
-</div>
-
+      <div className="stars">
+        {Array.from({ length: 15 }).map((_, index) => (
+          <span key={index}></span>
+        ))}
       </div>
 
-      {/* RIGHT PANEL */}
+      {/* BRAND */}
+      <header className="premium-brand">
+        <div className="brand-logo">AETHERIX</div>
 
-      <div className="right-panel">
+        <div className="brand-subtitle">
+          <span></span>
+          WEATHER INTELLIGENCE
+          <span></span>
+        </div>
+      </header>
 
-        <div className="login-card">
+      {/* MAIN */}
+      <main className="login-wrapper">
 
-          <div className="login-header">
+        {/* LEFT */}
+        <section className="cinematic-content">
+          <h2>
+            SEE THE
+            <strong>WEATHER</strong>
+            DIFFERENTLY
+          </h2>
 
-            <h2>Welcome Back</h2>
-
-            <p>
-
-              Sign in to continue your journey with
-              <strong> Aetherix</strong>
-
-            </p>
-
-          </div>
-
-          <div className="input-box">
-
-            <FiMail className="input-icon" />
-
-            <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
-            />
-
-          </div>
-
-          <div className="input-box">
-
-            <FiLock className="input-icon" />
-
-            <input
-              type={
-                showPassword
-                  ? "text"
-                  : "password"
-              }
-              placeholder="Password"
-              value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
-            />
-
-            <span
-              className="eye-icon"
-              onClick={() =>
-                setShowPassword(
-                  !showPassword
-                )
-              }
-            >
-
-              {showPassword ? (
-                <FiEyeOff />
-              ) : (
-                <FiEye />
-              )}
-
-            </span>
-
-          </div>
-
-          <button
-            className="login-btn"
-            onClick={handleLogin}
-          >
-            Sign In
-          </button>
-
-          <button
-            className="google-btn"
-            onClick={handleGoogleLogin}
-            disabled={loading}
-          >
-
-            {loading
-              ? "Signing In..."
-              : "Continue with Google"}
-
-          </button>
-
-          <button
-            className="phone-btn"
-            onClick={() =>
-              navigate("/phone-login")
-            }
-          >
-            📱 Continue with Phone
-          </button>
-
-          <button
-            className="register-btn"
-            onClick={() =>
-              navigate("/register")
-            }
-          >
-            Create Account
-          </button>
-
-          <p
-            className="forgot-password"
-            onClick={() =>
-              navigate("/forgot-password")
-            }
-          >
-            Forgot Password?
+          <p>
+            Intelligent weather insights designed for a changing world
           </p>
 
-        </div>
+          <div className="hero-line"></div>
+        </section>
 
-      </div>
+        {/* LOGIN CARD */}
+        <section className="login-panel">
 
+          <div className="panel-glow"></div>
+
+          <div className="login-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to continue to Aetherix</p>
+          </div>
+
+          <form onSubmit={handleLogin}>
+
+            {/* EMAIL */}
+            <div className="form-field">
+              <label>Email address</label>
+
+              <div className="premium-input">
+
+                <span className="input-symbol">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                  >
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2"
+                    />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </span>
+
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                />
+
+              </div>
+            </div>
+
+            {/* PASSWORD */}
+            <div className="form-field">
+              <label>Password</label>
+
+              <div className="premium-input">
+
+                <span className="input-symbol">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                  >
+                    <rect
+                      x="5"
+                      y="10"
+                      width="14"
+                      height="10"
+                      rx="2"
+                    />
+                    <path d="M8 10V7a4 4 0 018 0v3" />
+                  </svg>
+                </span>
+
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                />
+
+                <button
+                  type="button"
+                  className="password-eye"
+                  onClick={() => setShowPassword(!showPassword)}
+                >
+                  {showPassword ? (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="2.5" />
+                    </svg>
+                  ) : (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                    >
+                      <path d="M3 3l18 18" />
+                      <path d="M10.6 5.2A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a18.5 18.5 0 01-3.1 3.8" />
+                      <path d="M6.6 6.7C3.7 8.5 2 12 2 12s3.5 7 10 7c1.4 0 2.7-.3 3.8-.8" />
+                    </svg>
+                  )}
+                </button>
+
+              </div>
+            </div>
+
+            {/* FORGOT */}
+            <button
+              type="button"
+              className="forgot-link"
+              onClick={() => navigate("/forgotpassword")}
+            >
+              Forgot password?
+            </button>
+
+            {/* SIGN IN */}
+            <button
+              type="submit"
+              className="premium-login-button"
+              disabled={loading}
+            >
+              <span>
+                {loading ? "Signing in..." : "Sign in"}
+              </span>
+
+              {!loading && (
+                <span className="arrow">→</span>
+              )}
+            </button>
+
+          </form>
+
+          {/* DIVIDER */}
+          <div className="premium-divider">
+            <span></span>
+            <b>OR</b>
+            <span></span>
+          </div>
+
+          {/* SOCIAL */}
+          <div className="social-login">
+
+            <button
+              type="button"
+              className="social-btn"
+              onClick={handleGoogleLogin}
+            >
+              <svg
+                className="google-svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="#4285F4"
+                  d="M21.35 12.27c0-.71-.06-1.39-.18-2.05H12v3.88h5.24a4.48 4.48 0 01-1.94 2.94v2.44h3.14c1.84-1.69 2.91-4.18 2.91-7.21z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 21.75c2.63 0 4.84-.87 6.45-2.35l-3.14-2.44c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.29v2.52A9.75 9.75 0 0012 21.75z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M6.54 13.86A5.86 5.86 0 016.23 12c0-.65.11-1.28.31-1.86V7.62H3.29A9.75 9.75 0 002.25 12c0 1.57.38 3.05 1.04 4.38l3.25-2.52z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 6.11c1.43 0 2.71.49 3.72 1.46l2.79-2.79C16.83 3.23 14.63 2.25 12 2.25a9.75 9.75 0 00-8.71 5.37l3.25 2.52C7.31 7.83 9.46 6.11 12 6.11z"
+                />
+              </svg>
+
+              Continue with Google
+            </button>
+
+            <button
+              type="button"
+              className="social-btn"
+              onClick={() => navigate("/phone-login")}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              >
+                <rect
+                  x="6"
+                  y="2.5"
+                  width="12"
+                  height="19"
+                  rx="2"
+                />
+                <path d="M10 18.5h4" />
+              </svg>
+
+              Continue with Phone
+            </button>
+
+          </div>
+
+          {/* CREATE ACCOUNT */}
+          <div className="register-line">
+            <span>New to Aetherix?</span>
+
+            <button
+              type="button"
+              onClick={() => navigate("/register")}
+            >
+              Create an account
+            </button>
+          </div>
+
+        </section>
+
+      </main>
     </div>
-
   );
-
 }
-
-export default Login;

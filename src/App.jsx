@@ -1,12 +1,11 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import ExploreServices from "./pages/ExploreServices";
 import Login from "./login";
 import Register from "./register";
 import Home from "./home";
 import ForgotPassword from "./forgotpassword";
-import ResetPassword from "./ResetPassword";
 import PhoneLogin from "./PhoneLogin";
-import { Navigate } from "react-router-dom";
 import Forecast from "./components/forecast";
 import Dashboard from "./components/dashboard";
 import Alerts from "./components/alerts";
@@ -20,43 +19,82 @@ function App() {
     <BrowserRouter>
       <Routes>
 
-        <Route path="/weather-search" element={<WeatherSearch />} />
-        
-  <Route path="/" element={<Home />} />
+        <Route
+          path="/weather-search"
+          element={<WeatherSearch />}
+        />
 
-  <Route path="/home" element={<Navigate to="/" replace />} />
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
-  <Route path="/login" element={<Login />} />
+        <Route
+          path="/home"
+          element={<Navigate to="/" replace />}
+        />
 
-  <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-  <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/register"
+          element={<Register />}
+        />
 
-  <Route path="/phone-login" element={<PhoneLogin />} />
+        {/* Forgot + Reset Password use the same component */}
+        <Route
+          path="/forgotpassword"
+          element={<ForgotPassword />}
+        />
 
-  <Route path="/profile" element={<Profile />} />
-  
-   <Route
-    path="/about"
-    element={<About />}
-/>
+        {/* Link received through password-reset email */}
+        <Route
+          path="/reset-password/:token"
+          element={<ForgotPassword />}
+        />
 
-  <Route
-    path="/reset-password/:token"
-    element={<ResetPassword />}
-  />
-   <Route
-    path="/explore-services"
-    element={<ExploreServices />}
-/>
+        <Route
+          path="/phone-login"
+          element={<PhoneLogin />}
+        />
 
-  <Route path="/dashboard" element={<Dashboard />} />
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
 
-  <Route path="/forecast" element={<Forecast />} />
+        <Route
+          path="/about"
+          element={<About />}
+        />
 
-  <Route path="/alerts" element={<Alerts />} />
+        <Route
+          path="/explore-services"
+          element={<ExploreServices />}
+        />
 
-  <Route path="/map" element={<WeatherMap />} />
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
+
+        <Route
+          path="/forecast"
+          element={<Forecast />}
+        />
+
+        <Route
+          path="/alerts"
+          element={<Alerts />}
+        />
+
+        <Route
+          path="/map"
+          element={<WeatherMap />}
+        />
 
       </Routes>
     </BrowserRouter>

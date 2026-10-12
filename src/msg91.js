@@ -6,7 +6,6 @@ let initialized = false;
 // Store the current MSG91 request ID
 let requestId = null;
 
-
 // ==========================================
 // INITIALIZE MSG91
 // ==========================================
