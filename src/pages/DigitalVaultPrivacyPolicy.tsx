@@ -210,11 +210,11 @@ function DigitalVaultPrivacyPolicy() {
             <p>
               Website:{" "}
               <a
-                href="https://www.aetherixinnovations.com"
+                href="https://www.aetherixcloud.com"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                https://www.aetherixinnovations.com
+                https://www.aetherixcloud.com
               </a>
             </p>
             <p>

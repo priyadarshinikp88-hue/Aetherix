@@ -245,11 +245,11 @@ function PrivacyPolicy() {
             <p>
               Website:{" "}
               <a
-                href="https://www.aetherixinnovations.com"
+                href="https://www.aetherixcloud.com"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                www.aetherixinnovations.com
+                www.aetherixcloud.com
               </a>
             </p>
 
