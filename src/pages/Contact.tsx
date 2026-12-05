@@ -113,7 +113,7 @@ function Contact() {
               </div>
 
               <a
-                href="https://aetherixinnovations.com"
+                href="https://aetherixcloud.com"
                 target="_blank"
                 rel="noreferrer"
                 className="contact-detail-card"
@@ -124,7 +124,7 @@ function Contact() {
 
                 <div className="contact-detail-content">
                   <span>OUR WEBSITE</span>
-                  <strong>aetherixinnovations.com</strong>
+                  <strong>aetherixcloud.com</strong>
                   <p>Explore Aetherix Technologies</p>
                 </div>
 
