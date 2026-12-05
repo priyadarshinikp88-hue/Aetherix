@@ -1,0 +1,1625 @@
+
+/* =========================================
+   AETHERIX TECHNOLOGIES
+   PREMIUM CINEMATIC PROJECTS PAGE
+========================================= */
+
+.projects-page {
+  --vault-gold: #e4c36d;
+  --vault-gold-light: #f7e5ae;
+  --vault-red: #a91c25;
+  --vault-white: #f8f6f1;
+  --vault-muted: #aaa6a0;
+  --vault-border: rgba(228, 195, 109, 0.18);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--vault-white);
+  background: #050505;
+  isolation: isolate;
+}
+
+.projects-page *,
+.projects-page *::before,
+.projects-page *::after {
+  box-sizing: border-box;
+}
+
+.projects-page a,
+.projects-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   CINEMATIC HEADER
+========================================= */
+
+.projects-header {
+  position: relative;
+  display: flex;
+  min-height: 275px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 22px 42px;
+  overflow: hidden;
+  text-align: center;
+  isolation: isolate;
+  border-bottom: 1px solid rgba(228, 195, 109, 0.13);
+  background:
+    radial-gradient(ellipse at 50% 100%,
+      rgba(185, 28, 36, 0.17), transparent 55%),
+    radial-gradient(ellipse at 10% 20%,
+      rgba(228, 195, 109, 0.08), transparent 40%),
+    #050505;
+}
+
+.projects-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.22) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 25px 25px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black,
+    transparent
+  );
+}
+
+.projects-header-orbit {
+  position: absolute;
+  z-index: -1;
+  top: -390px;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(228, 195, 109, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 45px rgba(228, 195, 109, 0.025),
+    0 0 0 95px rgba(228, 195, 109, 0.018),
+    0 0 0 150px rgba(228, 195, 109, 0.012);
+  animation: headerOrbit 24s linear infinite;
+  pointer-events: none;
+}
+
+.projects-header-glow {
+  position: absolute;
+  bottom: -130px;
+  left: 50%;
+  width: 380px;
+  height: 170px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(185, 28, 36, 0.16);
+  filter: blur(75px);
+  pointer-events: none;
+}
+
+.projects-header-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 850px;
+}
+
+.projects-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--vault-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.projects-eyebrow svg {
+  animation: sparklePulse 3s ease-in-out infinite;
+}
+
+.projects-header h1 {
+  margin: 12px 0 10px;
+  color: #fff;
+  font-size: clamp(40px, 5.5vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2.8px;
+}
+
+.projects-header h1 strong {
+  background: linear-gradient(
+    110deg,
+    #c69b42,
+    #f5dfa2,
+    #d8b45e,
+    #f5dfa2
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: goldTextShimmer 7s linear infinite;
+}
+
+.projects-header p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.projects-header-line {
+  display: block;
+  width: 75px;
+  height: 2px;
+  margin: 23px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--vault-gold),
+    transparent
+  );
+  box-shadow: 0 0 15px rgba(228, 195, 109, 0.4);
+  animation: lineGlow 3s ease-in-out infinite;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.projects-main {
+  width: 100%;
+  max-width: 1580px;
+  margin: 0 auto;
+  padding: 38px 42px 65px;
+}
+
+/* =========================================
+   FEATURED PRODUCT SHOWCASE
+========================================= */
+
+.vault-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 28px;
+  padding: 30px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(228, 195, 109, 0.23);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 0% 15%,
+      rgba(185, 28, 36, 0.12), transparent 42%),
+    linear-gradient(135deg, #11100f, #090909 58%, #0c0b0a);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.vault-showcase::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -50%;
+  width: 45%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 223, 162, 0.8),
+    transparent
+  );
+  box-shadow: 0 0 18px rgba(228, 195, 109, 0.35);
+  animation: showcaseLightSweep 9s ease-in-out infinite;
+}
+
+.vault-showcase::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -150px;
+  bottom: -230px;
+  width: 440px;
+  height: 440px;
+  border: 1px solid rgba(228, 195, 109, 0.07);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 40px rgba(228, 195, 109, 0.018),
+    0 0 0 85px rgba(228, 195, 109, 0.012);
+  pointer-events: none;
+}
+
+.vault-background-orb {
+  position: absolute;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.16;
+  pointer-events: none;
+  animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+.vault-orb-one {
+  top: 5%;
+  left: 10%;
+  background: #a51c24;
+}
+
+.vault-orb-two {
+  right: 15%;
+  bottom: 5%;
+  background: #b58c3c;
+  animation-delay: -5s;
+}
+
+/* =========================================
+   PRODUCT INFORMATION
+========================================= */
+
+.vault-intro {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 12px 12px 5px;
+}
+
+.vault-top-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vault-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.vault-live-dot,
+.vault-release-indicator {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #42d68b;
+  box-shadow: 0 0 10px rgba(66, 214, 139, 0.65);
+  animation: vaultPulse 2.2s ease-in-out infinite;
+}
+
+/* PRODUCT ICON */
+
+.vault-product-icon {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  margin: 19px 0 20px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(65, 174, 255, 0.48);
+  border-radius: 21px;
+  background: #07152b;
+  box-shadow:
+    0 0 20px rgba(0, 140, 255, 0.22),
+    0 0 42px rgba(0, 140, 255, 0.09);
+  animation:
+    securityIconFloat 6s ease-in-out infinite,
+    securityIconGlow 3.5s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.vault-product-icon:hover {
+  transform: translateY(-5px) scale(1.035);
+  box-shadow:
+    0 0 30px rgba(0, 140, 255, 0.35),
+    0 0 55px rgba(0, 140, 255, 0.15);
+}
+
+.vault-product-icon::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -100%;
+  left: -70%;
+  width: 55%;
+  height: 300%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(100, 220, 255, 0.32),
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: rotate(28deg);
+  animation: securityScan 5.5s ease-in-out infinite;
+}
+
+.vault-product-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.vault-company-label {
+  color: #b9a777;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.vault-intro h2 {
+  margin: 13px 0 10px;
+  color: #fff;
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -2.5px;
+}
+
+.vault-intro h2 span {
+  background: linear-gradient(
+    110deg,
+    #c69b42,
+    #f5dfa2,
+    #d8b45e
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vault-tagline {
+  margin: 0 0 12px;
+  color: #f0e7d4;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.vault-description {
+  max-width: 490px;
+  margin: 0;
+  color: var(--vault-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* HIGHLIGHTS */
+
+.vault-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.vault-highlights > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ded8cc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vault-highlights svg {
+  flex-shrink: 0;
+  color: var(--vault-gold);
+  transition: transform 0.3s ease;
+}
+
+.vault-highlights > div:hover svg {
+  transform: scale(1.16);
+}
+
+/* RELEASE STATUS */
+
+.vault-release {
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  align-items: center;
+  gap: 13px;
+  margin-top: 23px;
+  padding: 14px 15px;
+  border: 1px solid rgba(66, 214, 139, 0.2);
+  border-radius: 13px;
+  background: rgba(66, 214, 139, 0.055);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.vault-release:hover {
+  border-color: rgba(66, 214, 139, 0.42);
+  background: rgba(66, 214, 139, 0.085);
+}
+
+.vault-release-indicator {
+  width: 10px;
+  height: 10px;
+}
+
+.vault-release div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vault-release strong {
+  color: #76dda9;
+  font-size: 13px;
+}
+
+.vault-release small {
+  color: #aaa;
+  font-size: 11px;
+}
+
+/* PRIVACY LINK */
+
+.vault-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #c9ae70;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.vault-privacy-link:hover {
+  gap: 12px;
+  color: #fff;
+}
+
+/* =========================================
+   PREVIEW PANEL
+========================================= */
+
+.vault-preview-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 195, 109, 0.2);
+  border-radius: 19px;
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(185, 28, 36, 0.12), transparent 65%),
+    linear-gradient(145deg, #10100f, #090909);
+  box-shadow:
+    inset 0 0 45px rgba(228, 195, 109, 0.025),
+    0 15px 45px rgba(0, 0, 0, 0.22);
+}
+
+.vault-preview-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 223, 162, 0.75),
+    transparent
+  );
+  animation: previewLightSweep 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vault-preview-heading {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vault-preview-heading > div > span {
+  color: #a99a75;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+}
+
+.vault-preview-heading h3 {
+  margin: 8px 0 0;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.vault-preview-lock {
+  display: flex;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--vault-gold);
+  border: 1px solid rgba(228, 195, 109, 0.22);
+  border-radius: 12px;
+  background: rgba(228, 195, 109, 0.06);
+}
+
+/* =========================================
+   CAROUSEL
+========================================= */
+
+.vault-carousel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 13px auto 9px;
+}
+
+.vault-carousel-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 390px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vault-carousel-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 48px;
+}
+
+.vault-image-frame {
+  position: relative;
+  display: flex;
+  height: 100%;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 195, 109, 0.25);
+  border-radius: 19px;
+  background: #030303;
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.65),
+    0 0 35px rgba(185, 28, 36, 0.1);
+}
+
+.vault-image-frame img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.vault-image-shine {
+  position: absolute;
+  z-index: 2;
+  top: -100%;
+  left: -60%;
+  width: 50%;
+  height: 300%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: screenshotShine 7s ease-in-out infinite;
+}
+
+/* CAROUSEL ARROWS */
+
+.vault-carousel-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  display: flex;
+  width: 39px;
+  height: 39px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  color: var(--vault-gold);
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(228, 195, 109, 0.38);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.vault-carousel-arrow:hover {
+  color: #080808;
+  background: var(--vault-gold);
+  border-color: var(--vault-gold);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.vault-carousel-arrow:focus-visible,
+.vault-carousel-dots button:focus-visible {
+  outline: 2px solid var(--vault-gold-light);
+  outline-offset: 4px;
+}
+
+.vault-carousel-prev {
+  left: 2px;
+}
+
+.vault-carousel-next {
+  right: 2px;
+}
+
+/* SLIDE INFORMATION */
+
+.vault-slide-information {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 72px;
+  padding: 13px 4px 10px;
+  border-top: 1px solid rgba(228, 195, 109, 0.13);
+}
+
+.vault-slide-information > div:first-child > span {
+  color: #a99a75;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vault-slide-information h4 {
+  margin: 5px 0;
+  color: var(--vault-gold);
+  font-size: 15px;
+}
+
+.vault-slide-information p {
+  margin: 0;
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* DOTS */
+
+.vault-carousel-dots {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.vault-carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: #555;
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.vault-carousel-dots button.active {
+  width: 24px;
+  background: var(--vault-gold);
+  box-shadow: 0 0 12px rgba(228, 195, 109, 0.45);
+}
+
+/* PROGRESS LINE */
+
+.vault-carousel-progress {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.vault-carousel-progress > div {
+  height: 100%;
+  background: linear-gradient(90deg, #a91c25, #e4c36d);
+  box-shadow: 0 0 10px rgba(228, 195, 109, 0.35);
+}
+
+/* =========================================
+   APP STORE BUTTON
+   BELOW CAROUSEL
+========================================= */
+
+.vault-app-store-button {
+  position: relative;
+  display: inline-flex;
+  min-height: 61px;
+  align-self: flex-start;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  overflow: hidden;
+  color: #080808;
+  background: linear-gradient(110deg, #d8b65e, #f4dfa5);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(228, 195, 109, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.vault-app-store-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.vault-app-store-button:hover::after {
+  left: 140%;
+}
+
+.vault-app-store-button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 35px rgba(228, 195, 109, 0.25);
+}
+
+.vault-app-store-button span {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  font-weight: 850;
+  line-height: 1.3;
+}
+
+.vault-app-store-button small {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.vault-features-section {
+  margin-top: 54px;
+}
+
+.vault-features-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 22px;
+}
+
+.vault-features-heading > div > span {
+  color: var(--vault-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.vault-features-heading h2 {
+  margin: 9px 0 0;
+  color: #fff;
+  font-size: clamp(27px, 3vw, 37px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.vault-features-heading > p {
+  max-width: 400px;
+  margin: 0;
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.vault-features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* FEATURE CARDS */
+
+.vault-feature {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 116px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px 17px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 195, 109, 0.15);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #141311, #0b0b0b);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.vault-feature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 223, 162, 0.75),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.vault-feature:hover {
+  transform: translateY(-5px);
+  border-color: rgba(228, 195, 109, 0.45);
+  background: linear-gradient(145deg, #191713, #0d0c0b);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(228, 195, 109, 0.045);
+}
+
+.vault-feature:hover::before {
+  left: 100%;
+}
+
+.vault-feature-icon {
+  display: flex;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--vault-gold);
+  background: rgba(228, 195, 109, 0.09);
+  border: 1px solid rgba(228, 195, 109, 0.17);
+  border-radius: 12px;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.vault-feature:hover .vault-feature-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: rgba(228, 195, 109, 0.15);
+}
+
+.vault-feature > div {
+  min-width: 0;
+  padding-right: 4px;
+}
+
+.vault-feature h3 {
+  margin: 2px 0 7px;
+  color: #f5f1e9;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.vault-feature p {
+  margin: 0;
+  color: #a8a39a;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.vault-feature-arrow {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+  color: rgba(228, 195, 109, 0.45);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.vault-feature:hover .vault-feature-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================================
+   BOTTOM CTA
+========================================= */
+
+.vault-bottom-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 42px;
+  padding: 28px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(228, 195, 109, 0.22);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 5% 50%,
+      rgba(185, 28, 36, 0.15), transparent 48%),
+    linear-gradient(110deg, #11100e, #101010);
+}
+
+.vault-bottom-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 55%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 223, 162, 0.8),
+    transparent
+  );
+  animation: showcaseLightSweep 10s ease-in-out infinite;
+}
+
+.vault-cta-mark {
+  display: flex;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--vault-gold);
+  border: 1px solid rgba(228, 195, 109, 0.22);
+  border-radius: 15px;
+  background: rgba(228, 195, 109, 0.07);
+}
+
+.vault-cta-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.vault-cta-copy > span {
+  color: var(--vault-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vault-bottom-cta h2 {
+  margin: 8px 0 6px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.vault-bottom-cta p {
+  margin: 0;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.vault-cta-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vault-cta-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  color: #080808;
+  background: var(--vault-gold);
+  border: 1px solid var(--vault-gold);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.vault-cta-actions a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(228, 195, 109, 0.17);
+}
+
+.vault-cta-actions a:last-child {
+  color: var(--vault-gold);
+  background: transparent;
+}
+
+.vault-cta-actions a:last-child:hover {
+  color: #080808;
+  background: var(--vault-gold);
+}
+
+/* =========================================
+   CINEMATIC ANIMATIONS
+========================================= */
+
+@keyframes vaultPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(66, 214, 139, 0.35);
+    opacity: 0.85;
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(66, 214, 139, 0.9);
+    opacity: 1;
+  }
+}
+
+@keyframes securityIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes securityIconGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 16px rgba(0, 140, 255, 0.18),
+      0 0 35px rgba(0, 140, 255, 0.07);
+  }
+  50% {
+    box-shadow:
+      0 0 26px rgba(0, 140, 255, 0.32),
+      0 0 48px rgba(0, 140, 255, 0.13);
+  }
+}
+
+@keyframes securityScan {
+  0%, 15% {
+    left: -70%;
+  }
+  55%, 100% {
+    left: 140%;
+  }
+}
+
+@keyframes headerOrbit {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes goldTextShimmer {
+  to {
+    background-position: 220% center;
+  }
+}
+
+@keyframes lineGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scaleX(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.2);
+  }
+}
+
+@keyframes showcaseLightSweep {
+  0%, 15% {
+    left: -50%;
+  }
+  55%, 100% {
+    left: 120%;
+  }
+}
+
+@keyframes previewLightSweep {
+  0%, 20% {
+    left: -100%;
+  }
+  65%, 100% {
+    left: 140%;
+  }
+}
+
+@keyframes screenshotShine {
+  0%, 20% {
+    left: -60%;
+  }
+  60%, 100% {
+    left: 140%;
+  }
+}
+
+@keyframes ambientFloat {
+  from {
+    transform: translate3d(-10px, -8px, 0) scale(0.9);
+  }
+  to {
+    transform: translate3d(25px, 20px, 0) scale(1.15);
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1500px) {
+  .projects-main {
+    padding-right: 55px;
+    padding-left: 55px;
+  }
+
+  .vault-showcase {
+    gap: 35px;
+    padding: 36px;
+  }
+
+  .vault-carousel-stage {
+    height: 420px;
+  }
+
+  .vault-feature {
+    min-height: 125px;
+    padding: 21px;
+  }
+}
+
+/* =========================================
+   TABLET / SMALL LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+  .projects-main {
+    padding: 30px 24px 50px;
+  }
+
+  .vault-showcase {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: 19px;
+    padding: 21px;
+  }
+
+  .vault-intro h2 {
+    font-size: clamp(37px, 4vw, 46px);
+  }
+
+  .vault-description {
+    font-size: 13px;
+  }
+
+  .vault-carousel-stage {
+    height: 340px;
+  }
+
+  .vault-preview-panel {
+    padding: 17px;
+  }
+
+  .vault-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vault-bottom-cta {
+    flex-wrap: wrap;
+  }
+
+  .vault-cta-actions {
+    margin-left: auto;
+  }
+}
+
+/* =========================================
+   TABLET PORTRAIT
+========================================= */
+
+@media (max-width: 850px) {
+  .projects-header {
+    min-height: 245px;
+  }
+
+  .projects-main {
+    padding: 25px 20px 45px;
+  }
+
+  .vault-showcase {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 24px;
+  }
+
+  .vault-intro {
+    padding: 5px 4px;
+  }
+
+  .vault-intro h2 {
+    font-size: 48px;
+  }
+
+  .vault-description {
+    max-width: 620px;
+  }
+
+  .vault-preview-panel {
+    padding: 19px;
+  }
+
+  .vault-carousel-stage {
+    height: 370px;
+  }
+
+  .vault-features-section {
+    margin-top: 42px;
+  }
+
+  .vault-bottom-cta {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .projects-header {
+    min-height: 225px;
+    padding: 35px 18px 30px;
+  }
+
+  .projects-header h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    letter-spacing: -1.8px;
+  }
+
+  .projects-header p {
+    max-width: 430px;
+    font-size: 12px;
+  }
+
+  .projects-main {
+    padding: 19px 14px 38px;
+  }
+
+  .vault-showcase {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .vault-intro {
+    padding: 5px 1px;
+  }
+
+  .vault-product-icon {
+    width: 76px;
+    height: 76px;
+    margin: 15px 0 17px;
+    border-radius: 18px;
+  }
+
+  .vault-intro h2 {
+    font-size: clamp(37px, 10vw, 45px);
+    letter-spacing: -1.7px;
+  }
+
+  .vault-tagline {
+    font-size: 14px;
+  }
+
+  .vault-description {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .vault-highlights {
+    gap: 11px;
+    margin-top: 18px;
+  }
+
+  .vault-highlights > div {
+    font-size: 12px;
+  }
+
+  .vault-release {
+    max-width: 100%;
+    margin-top: 19px;
+  }
+
+  .vault-preview-panel {
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  .vault-preview-heading h3 {
+    font-size: 20px;
+  }
+
+  .vault-carousel-stage {
+    height: 330px;
+  }
+
+  .vault-carousel-slide {
+    padding: 6px 36px;
+  }
+
+  .vault-carousel-arrow {
+    width: 33px;
+    height: 33px;
+  }
+
+  .vault-slide-information {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .vault-slide-information p {
+    max-width: 210px;
+    font-size: 10px;
+  }
+
+  .vault-carousel-dots {
+    gap: 5px;
+    padding-top: 16px;
+  }
+
+  /* APP STORE BUTTON BELOW ALL SCREENSHOTS */
+  .vault-app-store-button {
+    width: 100%;
+    min-height: 58px;
+    justify-content: center;
+    align-self: stretch;
+    margin-top: 17px;
+  }
+
+  .vault-features-section {
+    margin-top: 36px;
+  }
+
+  .vault-features-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 17px;
+  }
+
+  .vault-features-heading h2 {
+    font-size: 27px;
+  }
+
+  .vault-features-heading > p {
+    font-size: 12px;
+  }
+
+  .vault-features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .vault-feature {
+    min-height: 125px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .vault-feature-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .vault-feature h3 {
+    font-size: 12px;
+  }
+
+  .vault-feature p {
+    font-size: 10px;
+  }
+
+  .vault-feature-arrow {
+    top: 13px;
+    right: 12px;
+  }
+
+  .vault-bottom-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px;
+  }
+
+  .vault-cta-mark {
+    width: 48px;
+    height: 48px;
+  }
+
+  .vault-bottom-cta h2 {
+    font-size: 20px;
+  }
+
+  .vault-cta-actions {
+    width: 100%;
+    margin: 0;
+  }
+
+  .vault-cta-actions a {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE - IPHONE SE
+========================================= */
+
+@media (max-width: 380px) {
+  .projects-header {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .projects-header h1 {
+    font-size: 35px;
+  }
+
+  .projects-main {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .vault-showcase {
+    padding: 14px;
+  }
+
+  .vault-intro h2 {
+    font-size: 35px;
+  }
+
+  .vault-preview-panel {
+    padding: 11px;
+  }
+
+  .vault-carousel-stage {
+    height: 290px;
+  }
+
+  .vault-carousel-slide {
+    padding: 5px 30px;
+  }
+
+  .vault-carousel-arrow {
+    width: 29px;
+    height: 29px;
+  }
+
+  .vault-slide-information p {
+    max-width: 165px;
+  }
+
+  .vault-features-grid {
+    gap: 8px;
+  }
+
+  .vault-feature {
+    padding: 11px;
+  }
+
+  .vault-feature h3 {
+    font-size: 11px;
+  }
+
+  .vault-feature p {
+    font-size: 10px;
+  }
+
+  .vault-cta-actions {
+    flex-direction: column;
+  }
+
+  .vault-cta-actions a {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-page *,
+  .projects-page *::before,
+  .projects-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

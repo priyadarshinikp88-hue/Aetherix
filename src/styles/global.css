@@ -1,0 +1,72 @@
+/* AETHERIX — SHARED GLOBAL STYLES */
+
+:root {
+  font-family: "DM Sans", Arial, sans-serif;
+  color: #fff;
+  background: #000;
+
+  --bg-primary: #000000;
+  --bg-secondary: #080808;
+  --bg-card: #111111;
+
+  --accent: #E4C36D;
+  --accent-red: #E50914;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #D0D0D0;
+
+  --border: rgba(228, 195, 109, 0.22);
+}
+
+::selection {
+  color: #fff;
+  background: #E50914;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-label {
+  margin-bottom: 18px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  color: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.section-description {
+  max-width: 650px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 65px 0;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .section-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}

@@ -1,0 +1,706 @@
+
+/* ==========================================
+   AETHERIX TECHNOLOGIES
+   SERVICES PAGE
+   Black | Gold | Red
+========================================== */
+
+.services-page {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 150px);
+  padding: 34px 0 30px;
+  overflow: visible;
+  isolation: isolate;
+  background: #000;
+  color: #fff;
+}
+
+.services-page *,
+.services-page *::before,
+.services-page *::after {
+  box-sizing: border-box;
+}
+
+.services-background-glow {
+  position: absolute;
+  z-index: -1;
+  top: -180px;
+  right: -130px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: rgba(228, 195, 109, 0.055);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.services-container {
+  width: min(1320px, 91%);
+  margin: 0 auto;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.services-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.services-heading-left {
+  min-width: 0;
+}
+
+.services-header h1 {
+  margin: 0;
+  color: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+}
+
+.services-header h1 span {
+  color: #E4C36D;
+}
+
+.services-intro {
+  max-width: 610px;
+  margin-top: 11px;
+  color: #B5B5B5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.services-header-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.services-header-number {
+  color: #E4C36D;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.services-header-label {
+  margin-top: 7px;
+  color: #888;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   SERVICE GRID
+========================================== */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* ==========================================
+   SERVICE CARDS
+========================================== */
+
+.service-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 19px 19px;
+  background: linear-gradient(145deg, #191919, #0b0b0b);
+  border: 1px solid rgba(228, 195, 109, 0.18);
+  border-radius: 10px;
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 19px;
+  width: 34px;
+  height: 2px;
+  background: #E50914;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(228, 195, 109, 0.5);
+  background: linear-gradient(145deg, #1c1a15, #0c0c0c);
+}
+
+.service-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.service-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #E4C36D;
+  background: rgba(228, 195, 109, 0.09);
+  border: 1px solid rgba(228, 195, 109, 0.2);
+  border-radius: 9px;
+}
+
+.service-number {
+  color: rgba(228, 195, 109, 0.75);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.service-card h2 {
+  min-height: 44px;
+  margin: 0;
+  color: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.service-description {
+  min-height: 65px;
+  margin-top: 9px;
+  color: #B5B5B5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* THREE HIGHLIGHTS */
+
+.service-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(228, 195, 109, 0.13);
+}
+
+.service-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #D7D0BF;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.service-highlight svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #E50914;
+}
+
+/* EXPLORE BUTTON */
+
+.service-explore-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 18px 0 0;
+  color: #E4C36D;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.service-explore-button:hover {
+  gap: 12px;
+  color: #fff;
+}
+
+/* ==========================================
+   EXPANDED SERVICE DETAILS
+========================================== */
+
+.service-details {
+  margin-top: 22px;
+  padding: 25px;
+  background: linear-gradient(145deg, #171717, #090909);
+  border: 1px solid rgba(228, 195, 109, 0.3);
+  border-radius: 10px;
+  animation: service-details-enter 0.25s ease;
+}
+
+@keyframes service-details-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-details-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.service-details-label {
+  color: #E4C36D;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.service-details-header h2 {
+  margin-top: 7px;
+  color: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 25px;
+}
+
+.service-details-header p {
+  max-width: 650px;
+  margin-top: 8px;
+  color: #AAA;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.service-close-button {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #E4C36D;
+  background: #1B1B1B;
+  border: 1px solid rgba(228, 195, 109, 0.25);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.service-close-button:hover {
+  color: #fff;
+  border-color: #E50914;
+}
+
+.service-details-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.service-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 12px;
+  color: #D7D0BF;
+  background: rgba(228, 195, 109, 0.045);
+  border: 1px solid rgba(228, 195, 109, 0.12);
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.service-detail-item svg {
+  flex-shrink: 0;
+  color: #E50914;
+}
+
+.service-details-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: #E4C36D;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-details-contact:hover {
+  color: #fff;
+}
+
+/* ==========================================
+   CONTACT STRIP
+========================================== */
+
+.services-contact-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 23px;
+  padding: 18px 22px;
+  background: linear-gradient(
+    100deg,
+    rgba(229, 9, 20, 0.08),
+    rgba(228, 195, 109, 0.05),
+    rgba(0, 0, 0, 0.4)
+  );
+  border: 1px solid rgba(228, 195, 109, 0.2);
+  border-radius: 9px;
+}
+
+.services-contact-text > span {
+  color: #E4C36D;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.services-contact-text h2 {
+  margin-top: 6px;
+  color: #fff;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.services-contact-text strong {
+  color: #E4C36D;
+  font-weight: 600;
+}
+
+.services-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 18px;
+  color: #fff;
+  background: #E50914;
+  border: 1px solid #E50914;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.services-contact-button:hover {
+  color: #000;
+  background: #E4C36D;
+  border-color: #E4C36D;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .services-page {
+    min-height: auto;
+    padding: 28px 0;
+  }
+
+  .services-container {
+    width: 92%;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-description {
+    min-height: 0;
+  }
+
+  .service-details-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .services-page {
+    min-height: auto;
+    padding: 28px 0 24px;
+  }
+
+  .services-container {
+    width: calc(100% - 32px);
+    max-width: 480px;
+  }
+
+  .services-header {
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .services-header h1 {
+    font-size: clamp(26px, 6.5vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .services-intro {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .services-header-right {
+    padding-top: 5px;
+  }
+
+  .services-header-number {
+    font-size: 34px;
+  }
+
+  .services-header-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .service-card {
+    padding: 14px 12px 15px;
+    border-radius: 8px;
+  }
+
+  .service-card::before {
+    left: 12px;
+    width: 25px;
+  }
+
+  .service-card-top {
+    margin-bottom: 12px;
+  }
+
+  .service-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .service-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .service-card h2 {
+    min-height: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .service-description {
+    min-height: 0;
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .service-highlights {
+    gap: 9px;
+    margin-top: 12px;
+    padding-top: 11px;
+  }
+
+  .service-highlight {
+    gap: 6px;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .service-highlight svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .service-explore-button {
+    gap: 5px;
+    padding-top: 15px;
+    font-size: 9px;
+  }
+
+  .service-explore-button svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .service-details {
+    margin-top: 16px;
+    padding: 17px;
+  }
+
+  .service-details-header h2 {
+    font-size: 20px;
+  }
+
+  .service-details-header p {
+    font-size: 11px;
+  }
+
+  .service-details-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .service-detail-item {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .services-contact-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 16px;
+  }
+
+  .services-contact-text h2 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .services-contact-button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* ==========================================
+   VERY SMALL PHONES
+========================================== */
+
+@media (max-width: 360px) {
+  .services-container {
+    width: calc(100% - 24px);
+  }
+
+  .services-header h1 {
+    font-size: 25px;
+  }
+
+  .services-header-number {
+    font-size: 29px;
+  }
+
+  .service-card {
+    padding: 12px 10px;
+  }
+
+  .service-card h2 {
+    font-size: 12px;
+  }
+
+  .service-description {
+    font-size: 9px;
+  }
+
+  .service-highlight {
+    font-size: 8px;
+  }
+}
+
+/* ==========================================
+   LARGE DESKTOP
+========================================== */
+
+@media (min-width: 1500px) {
+  .services-container {
+    width: min(1380px, 91%);
+  }
+
+  .services-page {
+    padding-top: 35px;
+  }
+
+  .services-grid {
+    gap: 17px;
+  }
+
+  .service-card {
+    padding: 23px;
+  }
+
+  .service-card h2 {
+    font-size: 18px;
+  }
+
+  .service-description {
+    font-size: 12px;
+  }
+
+  .service-highlight {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.service-explore-button:focus-visible,
+.service-close-button:focus-visible,
+.service-details-contact:focus-visible,
+.services-contact-button:focus-visible {
+  outline: 2px solid #E4C36D;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-explore-button,
+  .services-contact-button {
+    transition: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+
+  .service-details {
+    animation: none;
+  }
+}

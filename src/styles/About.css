@@ -1,0 +1,245 @@
+
+/* =====================================
+   AETHERIX — SINGLE SCREEN ABOUT PAGE
+   BLACK / WHITE / GOLD / RED
+===================================== */
+
+.about-page {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 22px 6%;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+
+  overflow: hidden;
+  background: #000000;
+  color: #FFFFFF;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* INTRODUCTION */
+
+.about-intro {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-eyebrow {
+  color: #D8B65C;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.about-intro h1 {
+  margin: 12px 0;
+  color: #FFFFFF;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 3.2vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -1.3px;
+}
+
+.about-intro h1 span {
+  color: #D8B65C;
+}
+
+.about-intro p {
+  max-width: 690px;
+  margin: 0 auto;
+  color: #B8B8B8;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* FOUNDER SECTION */
+
+.founder-section {
+  width: min(950px, 100%);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(30px, 6vw, 75px);
+}
+
+/* CEO IMAGE */
+
+.founder-image {
+  width: 100%;
+  height: clamp(250px, 43vh, 390px);
+  overflow: hidden;
+
+  border: 1px solid rgba(216, 182, 92, 0.5);
+  border-radius: 5px;
+  background: #111111;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+.founder-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+/* FOUNDER DETAILS */
+
+.founder-content {
+  padding: 10px 0;
+}
+
+.founder-content h2 {
+  margin: 14px 0 8px;
+  color: #FFFFFF;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 3.2vw, 43px);
+  line-height: 1.15;
+}
+
+.founder-content h3 {
+  margin: 0;
+  color: #D8B65C;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.founder-divider {
+  width: 62px;
+  height: 3px;
+  margin: 22px 0;
+  background: #E50914;
+}
+
+.founder-content p {
+  max-width: 410px;
+  color: #B8B8B8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 760px) and (min-width: 701px) {
+  .about-page {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 15px;
+  }
+
+  .about-intro h1 {
+    margin: 8px 0;
+    font-size: clamp(28px, 3vw, 37px);
+  }
+
+  .about-intro p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .founder-image {
+    height: min(39vh, 310px);
+  }
+
+  .founder-content h2 {
+    font-size: 34px;
+  }
+
+  .founder-divider {
+    margin: 16px 0;
+  }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 700px) {
+  .about-page {
+    height: auto;
+    min-height: 0;
+    padding: 38px 6% 45px;
+    gap: 30px;
+    overflow: visible;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(29px, 7vw, 38px);
+  }
+
+  .about-intro p {
+    font-size: 13px;
+  }
+
+  .founder-section {
+    max-width: 460px;
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .founder-image {
+    width: min(100%, 340px);
+    height: 360px;
+    margin: 0 auto;
+  }
+
+  .founder-content {
+    text-align: center;
+  }
+
+  .founder-content h2 {
+    font-size: 32px;
+  }
+
+  .founder-divider {
+    margin: 18px auto;
+  }
+
+  .founder-content p {
+    margin: 0 auto;
+    font-size: 14px;
+  }
+}
+
+/* TABLET AND SMALL LAPTOP REFINEMENT */
+
+@media (min-width: 701px) and (max-width: 850px) {
+  .about-page {
+    height: auto;
+    min-height: 100%;
+    padding: 30px 6%;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+
+  .founder-section {
+    max-width: 520px;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .founder-image {
+    width: min(100%, 340px);
+    height: 360px;
+    margin: 0 auto;
+  }
+
+  .founder-content {
+    text-align: center;
+  }
+
+  .founder-divider {
+    margin: 18px auto;
+  }
+
+  .founder-content p {
+    margin: 0 auto;
+  }
+}

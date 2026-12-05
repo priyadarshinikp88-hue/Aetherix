@@ -1,0 +1,190 @@
+
+/* =====================================
+   AETHERIX PREMIUM CORPORATE FOOTER
+===================================== */
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center top,
+      rgba(216, 182, 92, 0.055),
+      transparent 65%
+    ),
+    #050505;
+
+  border-top: 1px solid rgba(216, 182, 92, 0.22);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* TOP GOLD ACCENT */
+
+.footer-accent-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 115px;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #D8B65C,
+    #F7E3A1,
+    #D8B65C,
+    transparent
+  );
+
+  box-shadow: 0 0 12px rgba(216, 182, 92, 0.35);
+}
+
+/* FOOTER CONTENT */
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* COMPANY NAME */
+
+.footer-brand {
+  color: #E7C875;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.footer-brand span {
+  color: #FFFFFF;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+/* DIVIDER */
+
+.footer-divider {
+  width: 1px;
+  height: 18px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(216, 182, 92, 0.75),
+    transparent
+  );
+}
+
+/* PRIVACY POLICY LINK */
+
+.footer-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 8px 14px;
+  border: 1px solid rgba(228, 195, 109, 0.4);
+  border-radius: 20px;
+
+  background: rgba(228, 195, 109, 0.09);
+  color: #E4C36D;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.footer-privacy-link:hover {
+  background: rgba(228, 195, 109, 0.18);
+  border-color: #E4C36D;
+  color: #F7E3A1;
+  box-shadow: 0 0 14px rgba(228, 195, 109, 0.12);
+  transform: translateY(-2px);
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+  margin: 0;
+  color: #A9A9A9;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* BOTTOM DETAIL */
+
+.footer-bottom-line {
+  width: min(300px, 55%);
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 182, 92, 0.25),
+    rgba(229, 9, 20, 0.3),
+    rgba(216, 182, 92, 0.25),
+    transparent
+  );
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .site-footer {
+    min-height: 110px;
+    padding: 18px 15px;
+    gap: 12px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-brand {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .footer-brand span {
+    letter-spacing: 1.5px;
+  }
+
+  .footer-divider {
+    display: none;
+  }
+
+  .footer-privacy-link {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .footer-bottom-line {
+    width: 55%;
+  }
+}
