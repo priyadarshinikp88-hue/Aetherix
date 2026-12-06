@@ -224,10 +224,14 @@ function Projects() {
               </div>
             </div>
 
-            <Link to="/privacy-policy" className="vault-privacy-link">
-              View Digital Vault Privacy Policy
-              <ArrowUpRight size={15} />
-            </Link>
+            <Link
+  to="/digital-vault-privacy-policy"
+  className="vault-privacy-link"
+>
+  View Digital Vault Privacy Policy
+  <ArrowUpRight size={15} />
+</Link>
+
           </div>
 
           {/* RIGHT: SCREENSHOT CAROUSEL */}
@@ -443,10 +447,11 @@ function Projects() {
               <ArrowUpRight size={17} />
             </Link>
 
-            <Link to="/privacy-policy">
-              Privacy Policy
-              <ArrowUpRight size={17} />
-            </Link>
+          <Link to="/digital-vault-privacy-policy">
+  Digital Vault Privacy Policy
+  <ArrowUpRight size={17} />
+</Link>
+
           </div>
         </motion.section>
 
