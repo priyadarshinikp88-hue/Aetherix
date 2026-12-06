@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -13,19 +12,32 @@ function Home() {
   return (
     <main className="home-page">
       <section className="home-hero">
+        <div className="home-atmosphere" aria-hidden="true">
+          <div className="home-orb home-orb-gold" />
+          <div className="home-orb home-orb-red" />
+          <div className="home-light-streak" />
+          <div className="home-grid-overlay" />
+        </div>
 
-        {/* LEFT CONTENT */}
         <div className="home-content">
-          <h1>
-            Transforming Ideas
-            <br />
-            <span>into Digital Possibilities</span>
+          <div className="home-eyebrow">
+            <span className="home-eyebrow-line" />
+            <span>INNOVATION · SECURITY · TECHNOLOGY</span>
+          </div>
+
+          <h1 className="home-title">
+            <span className="home-title-line">
+              Transforming Ideas
+            </span>
+            <span className="home-title-line home-title-gold">
+              into Digital Possibilities
+            </span>
           </h1>
 
           <p className="home-description">
             We create innovative digital solutions, intelligent
             applications and secure technologies that turn
-            ambitious ideas into meaningful possibilities
+            ambitious ideas into meaningful possibilities.
           </p>
 
           <div className="home-actions">
@@ -76,17 +88,21 @@ function Home() {
           </div>
         </div>
 
-        {/* RIGHT IMAGE */}
         <div className="home-visual">
-          <div className="home-visual-glow"></div>
+          <div className="home-visual-glow" />
+          <div className="home-visual-ring home-ring-one" />
+          <div className="home-visual-ring home-ring-two" />
 
           <img
             src="/aetherix-hero-visual.png"
             alt="Aetherix digital technology and innovation"
             className="home-hero-image"
           />
+
+          <div className="home-image-shine" />
         </div>
 
+        <div className="home-bottom-light" aria-hidden="true" />
       </section>
     </main>
   );

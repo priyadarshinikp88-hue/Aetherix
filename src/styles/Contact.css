@@ -399,3 +399,63 @@
     font-size: 11px;
   }
 }
+
+/* TABLET HEIGHT AND SPACING FIX */
+@media (min-width: 900px) and (max-width: 1440px) {
+  .contact-page {
+    min-height: 0;
+    height: auto;
+    padding-bottom: 28px;
+  }
+
+  .contact-hero {
+    min-height: 430px;
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+
+  .contact-hero-content {
+    padding-bottom: 25px;
+  }
+
+  .contact-main {
+    padding: 30px 4% 22px;
+  }
+
+  .contact-layout {
+    gap: 28px;
+    align-items: center;
+  }
+
+  .contact-form-wrapper {
+    padding: 25px 26px;
+  }
+
+  .contact-detail-card {
+    padding: 17px 16px;
+  }
+}
+
+/* SURFACE PRO 10 AND NARROW TABLETS */
+@media (min-width: 900px) and (max-width: 1050px) {
+  .contact-hero {
+    min-height: 390px;
+  }
+
+  .contact-main {
+    padding: 25px 3% 18px;
+  }
+
+  .contact-layout {
+    gap: 22px;
+  }
+
+  .contact-form-wrapper {
+    padding: 22px;
+  }
+
+  .contact-detail-card {
+    gap: 12px;
+    padding: 15px 13px;
+  }
+}
