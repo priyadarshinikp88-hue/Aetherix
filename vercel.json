@@ -1,19 +1,24 @@
+
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "/alerts/?$",
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/alerts/?$",
       "status": 410
     },
     {
-      "src": "/dashboard/?$",
+      "src": "^/dashboard/?$",
       "status": 410
     },
     {
-      "src": "/forecast/?$",
+      "src": "^/forecast/?$",
       "status": 410
     },
     {
-      "src": "/(.*)",
+      "src": "^/(.*)$",
       "dest": "/index.html"
     }
   ]
