@@ -1,21 +1,20 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
+  "routes": [
     {
-      "source": "/alerts",
-      "destination": "/api/gone"
+      "src": "/alerts/?$",
+      "status": 410
     },
     {
-      "source": "/dashboard",
-      "destination": "/api/gone"
+      "src": "/dashboard/?$",
+      "status": 410
     },
     {
-      "source": "/forecast",
-      "destination": "/api/gone"
+      "src": "/forecast/?$",
+      "status": 410
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "src": "/(.*)",
+      "dest": "/index.html"
     }
   ]
 }
