@@ -329,3 +329,299 @@
     transition: none;
   }
 }
+
+
+/* =========================================
+   AETHERIX — CINEMATIC NAVBAR EXPERIENCE
+   Existing layout and colours preserved
+========================================= */
+
+/* Cinematic entrance */
+.aetherix-navbar {
+  animation: navbarReveal 0.9s ease both;
+  isolation: isolate;
+}
+
+@keyframes navbarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth ambient gold light beneath navbar */
+.aetherix-navbar::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 182, 92, 0.65),
+    rgba(229, 9, 20, 0.45),
+    rgba(216, 182, 92, 0.65),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: cinematicBorder 7s linear infinite;
+}
+
+@keyframes cinematicBorder {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* Navigation links — cinematic light sweep */
+.navbar-link {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.navbar-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(216, 182, 92, 0.12) 48%,
+    transparent 75%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.navbar-link:hover::before {
+  transform: translateX(130%);
+}
+
+.navbar-link svg {
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    filter 0.35s ease;
+}
+
+.navbar-link:hover svg {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 5px rgba(216, 182, 92, 0.65));
+}
+
+/* Projects — cinematic portal interaction */
+.navbar-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.35s ease,
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.navbar-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.navbar-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 14px rgba(216, 182, 92, 0.18),
+    0 5px 22px rgba(229, 9, 20, 0.12);
+}
+
+.navbar-cta:hover::before {
+  left: 150%;
+}
+
+/* Logo — subtle cinematic depth */
+.navbar-logo {
+  transition:
+    filter 0.4s ease,
+    transform 0.4s ease;
+}
+
+.navbar-brand:hover .navbar-logo {
+  filter: drop-shadow(0 0 7px rgba(216, 182, 92, 0.35));
+  transform: scale(1.025);
+}
+
+/* Mobile menu links */
+.mobile-nav-link {
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.mobile-nav-link:active {
+  padding-left: 21px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .aetherix-navbar,
+  .aetherix-navbar::after,
+  .navbar-link::before,
+  .navbar-cta::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .navbar-logo,
+  .navbar-link svg,
+  .navbar-cta {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   AETHERIX — CINEMATIC PROJECT CTA
+========================================== */
+
+.navbar-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 210px;
+  min-height: 54px;
+  padding: 12px 18px 12px 23px;
+
+  justify-content: space-between;
+  gap: 20px;
+
+  color: #f1d58d;
+  background: linear-gradient(
+    115deg,
+    #1b100b,
+    #080808 65%,
+    #170d0a
+  );
+
+  border: 1px solid rgba(228, 195, 109, 0.65);
+  border-radius: 5px;
+
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 5px 18px rgba(0,0,0,0.35);
+
+  transition: all 0.35s ease;
+}
+
+.navbar-cta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(228,195,109,0.2),
+    transparent
+  );
+
+  transform: skewX(-22deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.navbar-cta::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #e50914,
+    #e4c36d,
+    transparent
+  );
+
+  transition: width 0.4s ease;
+}
+
+.navbar-cta svg {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+
+  color: #fff;
+  background: #c9000b;
+  border-radius: 3px;
+
+  transition: all 0.35s ease;
+}
+
+.navbar-cta:hover {
+  color: #fff;
+  border-color: #e4c36d;
+  background: linear-gradient(
+    110deg,
+    #32120d,
+    #100909
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 22px rgba(229,9,20,0.13),
+    0 0 12px rgba(228,195,109,0.12);
+}
+
+.navbar-cta:hover::before {
+  left: 150%;
+}
+
+.navbar-cta:hover::after {
+  width: 100%;
+}
+
+.navbar-cta:hover svg {
+  background: #e50914;
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  .navbar-cta {
+    min-width: auto;
+    min-height: 42px;
+  }
+}

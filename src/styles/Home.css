@@ -943,3 +943,136 @@
     gap: 16px;
   }
 }
+
+/* ==========================================
+   AETHERIX — PREMIUM HERO REFINEMENT
+========================================== */
+
+/* Smoother hero image integration */
+.home-visual {
+  background:
+    radial-gradient(
+      ellipse at 65% 50%,
+      rgba(228, 195, 109, 0.08),
+      transparent 65%
+    ),
+    #000;
+}
+
+.home-visual::before {
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 25%,
+    rgba(0, 0, 0, 0.42) 65%,
+    transparent 100%
+  );
+}
+
+/* Refined heading */
+.home-title {
+  line-height: 1.15;
+  letter-spacing: -2.2px;
+}
+
+.home-title-gold {
+  text-shadow: 0 4px 25px rgba(228, 195, 109, 0.13);
+}
+
+/* Cleaner description */
+.home-description {
+  color: #c9c9c9;
+  max-width: 660px;
+  line-height: 1.85;
+}
+
+/* Premium primary button */
+.home-button-primary {
+  background: linear-gradient(110deg, #f01420, #c9000b);
+  border: 1px solid #ff2935;
+  box-shadow:
+    0 8px 25px rgba(229, 9, 20, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.home-button-primary:hover {
+  color: #fff;
+  background: linear-gradient(110deg, #d8ad52, #f0d58b);
+  border-color: #f0d58b;
+  box-shadow: 0 10px 30px rgba(228, 195, 109, 0.2);
+}
+
+/* Elegant secondary button */
+.home-button-secondary {
+  border-color: rgba(228, 195, 109, 0.7);
+  background: rgba(10, 10, 10, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.home-button-secondary:hover {
+  color: #000;
+  background: #e4c36d;
+  border-color: #e4c36d;
+}
+
+/* Better spacing between principles */
+.home-principles {
+  gap: 0;
+  margin-top: 38px;
+}
+
+.home-principle {
+  padding: 0 24px;
+  gap: 14px;
+}
+
+.home-principle:first-child {
+  padding-left: 0;
+}
+
+.home-principle span {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #eeeeee;
+}
+
+.home-principle svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* Refined bottom cinematic line */
+.home-bottom-light {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(228, 195, 109, 0.55),
+    rgba(229, 9, 20, 0.55),
+    rgba(228, 195, 109, 0.55),
+    transparent
+  );
+}
+
+/* Tablet and mobile protection */
+@media (max-width: 760px) {
+  .home-visual::before {
+    width: 100%;
+    background: linear-gradient(
+      to bottom,
+      #000,
+      transparent
+    );
+  }
+
+  .home-principles {
+    margin-top: 28px;
+  }
+
+  .home-principle {
+    padding: 0;
+  }
+}
+
+
