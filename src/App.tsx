@@ -1,9 +1,12 @@
-import { useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import {
   Routes,
   Route,
   useLocation,
 } from "react-router-dom";
+
+import "./Intro.css";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -20,17 +23,27 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "auto",
-    });
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;
 }
 
 function App() {
+  const [showIntro, setShowIntro] = useState(
+    window.location.pathname === "/"
+  );
+
+  useEffect(() => {
+    if (!showIntro) return;
+
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 3200);
+
+    return () => clearTimeout(timer);
+  }, [showIntro]);
+
   return (
     <div className="app-shell">
       <ScrollToTop />
@@ -44,30 +57,35 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
-
-          {/* Company Privacy Policy */}
-          <Route
-            path="/company-privacy-policy"
-            element={<PrivacyPolicy />}
-          />
-
-          {/* Backward-compatible company policy URL */}
-          <Route
-            path="/privacy-policy"
-            element={<PrivacyPolicy />}
-          />
-
-          {/* Aetherix Digital Vault Privacy Policy */}
+          <Route path="/company-privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route
             path="/digital-vault-privacy-policy"
             element={<DigitalVaultPrivacyPolicy />}
           />
-
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
 
       <Footer />
+
+      {showIntro && (
+        <div className="aetherix-intro">
+          <div className="intro-background" />
+          <div className="intro-glow" />
+
+          <div className="intro-ring intro-ring-one" />
+          <div className="intro-ring intro-ring-two" />
+
+          <img
+            src="/aetherix-logo.png"
+            alt="Aetherix Technologies"
+            className="intro-logo"
+          />
+
+          <div className="intro-vignette" />
+        </div>
+      )}
     </div>
   );
 }
